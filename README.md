@@ -67,6 +67,8 @@ python -m pip install '.[test]'
 python -m pytest -q
 ```
 
+To follow one paired exit through two book updates, run `python -m pytest -q tests/test_liquidity.py`. In [this example](tests/test_liquidity.py), a simulated sale uses all 70 units at the bid. Replaying the same snapshot leaves zero available. When displayed size rises to 100, only the additional 30 units become available.
+
 A synthetic two-level ask illustrates the difference between a complete quote and a partial fill.
 
 ```python
