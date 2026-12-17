@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="298" viewBox="0 0 920 298" role="img"><title>Exit completion within five minutes</title><g font-family="Arial, sans-serif">
+<rect x="0.00" y="0" width="920.00" height="298" fill="#f8fafc"/>
+<text x="32" y="42" text-anchor="start" font-size="26" fill="#142f4b" font-weight="700">Exit completion within five minutes</text>
+<text x="32" y="72" text-anchor="start" font-size="17" fill="#48617a" font-weight="400">136 historical signals   /   Same spread limit for both simulations   /   Counts by outcome</text>
+<text x="32" y="131" text-anchor="start" font-size="19" fill="#142f4b" font-weight="700">Full size</text>
+<rect x="160.00" y="102" width="248.40" height="44" fill="#08776e"/>
+<text x="284.2" y="131" text-anchor="middle" font-size="19" fill="white" font-weight="700">54</text>
+<rect x="408.40" y="102" width="377.20" height="44" fill="#dae4ed"/>
+<text x="597.0" y="131" text-anchor="middle" font-size="19" fill="#142f4b" font-weight="700">82</text>
+<text x="812" y="131" text-anchor="start" font-size="20" fill="#08776e" font-weight="700">39.7%</text>
+<text x="32" y="193" text-anchor="start" font-size="19" fill="#142f4b" font-weight="700">Staged</text>
+<rect x="160.00" y="164" width="303.60" height="44" fill="#08776e"/>
+<text x="311.79999999999995" y="193" text-anchor="middle" font-size="19" fill="white" font-weight="700">66</text>
+<rect x="463.60" y="164" width="110.40" height="44" fill="#e7ae54"/>
+<text x="518.8" y="193" text-anchor="middle" font-size="19" fill="#142f4b" font-weight="700">24</text>
+<rect x="574.00" y="164" width="211.60" height="44" fill="#dae4ed"/>
+<text x="679.8" y="193" text-anchor="middle" font-size="19" fill="#142f4b" font-weight="700">46</text>
+<text x="812" y="193" text-anchor="start" font-size="20" fill="#08776e" font-weight="700">48.5%</text>
+<rect x="160.00" y="248" width="17.00" height="17" fill="#08776e"/>
+<text x="186" y="263" text-anchor="start" font-size="17" fill="#142f4b" font-weight="400">Complete</text>
+<rect x="342.00" y="248" width="17.00" height="17" fill="#e7ae54"/>
+<text x="368" y="263" text-anchor="start" font-size="17" fill="#142f4b" font-weight="400">Partial</text>
+<rect x="497.00" y="248" width="17.00" height="17" fill="#dae4ed"/>
+<text x="523" y="263" text-anchor="start" font-size="17" fill="#142f4b" font-weight="400">No reduction</text>
+<text x="802" y="263" text-anchor="start" font-size="16" fill="#48617a" font-weight="400">Complete</text>
+</g></svg>
