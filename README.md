@@ -11,7 +11,7 @@ This repository contains selected components from a larger private research syst
 
 ### Signal persistence
 
-Of 1,531 spread episodes, 26% met the eligibility criteria at every recorded check through 30 seconds and 8.2% through three minutes. Yet across all episodes, the median spread change from the start to the three-minute mark was just −0.15 percentage points. Comparing endpoints alone can miss temporary lapses in eligibility. The sample includes repeated observations of the same markets.
+Of 1,531 spread episodes, 26% met the eligibility criteria at every recorded check through 30 seconds and 8.2% through three minutes. Among episodes with observations at both endpoints, the median spread change after three minutes was only −0.15 percentage points. Comparing endpoints alone can miss temporary lapses in eligibility. The sample includes repeated observations of the same markets.
 
 ### Execution costs on 441 paper trades
 
