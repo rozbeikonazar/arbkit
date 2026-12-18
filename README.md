@@ -1,8 +1,33 @@
 # ArbKit
 
-ArbKit studies how much of a price gap between crypto exchanges survives the cost of trading. It compares displayed prices with simulated fills and models what happens while tokens move between a decentralized exchange (DEX) and a centralized exchange (CEX).
+ArbKit is a Python research project investigating cross-exchange cryptocurrency arbitrage. It covers two types of strategies.
 
-This repository contains selected Python components from a larger private research system. You can run the tests and use the models with your own inputs. The historical results provide context. Reproducing them requires datasets and trading rules that are excluded from this release.
+- **CEX–CEX arbitrage** pairs spot and perpetual futures markets or two perpetual futures markets across centralised exchanges. The simulations account for order book depth, trading fees, funding and execution delays.
+- **DEX–CEX arbitrage** compares decentralised liquidity pools with centralised exchanges, accounting for swap costs, transfer delays and hedging.
+
+This repository contains selected components from a larger private research system. You can run the tests and use the models with your own inputs. Reproducing the historical studies requires private datasets and trading rules.
+
+## CEX–CEX arbitrage
+
+### Signal persistence
+
+Of 1,531 spread episodes, 26% met the eligibility criteria at every recorded check through 30 seconds and 8.2% through three minutes. Yet across all episodes, the median spread change from the start to the three-minute mark was just −0.15 percentage points. Comparing endpoints alone can miss temporary lapses in eligibility. The sample includes repeated observations of the same markets.
+
+### Execution costs on 441 paper trades
+
+From 6–15 December 2026, I recorded simulated entry and exit fills for 441 closed trades across 20 assets using observed CEX order books. Across these trades, mean midpoint capture was 3.8% of per-leg size. Walking both books cost 1.5 percentage points on the short leg and 1.6 on the long leg, including both entry and exit. Together these consumed roughly four fifths of midpoint capture before fees and funding. That comparison uses the ratio of sample means.
+
+![Mean midpoint capture, simulated execution costs, fees, funding and net result](figures/costs.svg)
+
+### Staged exits across 136 historical signals
+
+I replayed 136 CEX–CEX exit signals, holding the original quantities and spread limit fixed. The replay compared filling both legs in full with reducing them proportionally over up to five minutes. Staging increased five-minute completion from 54 to 66 exits. Another 24 staged exits remained partly open and exposed to price changes.
+
+![Full-size exits completed in 54 of 136 cases and staged exits in 66 of 136](figures/completion.svg)
+
+The replay used only recorded depth from the same observation stream, often just the best level after the signal. It deducted simulated consumption and stopped when observations or the original trade window ended. Unobserved depth could improve completion, while stale quotes and competing orders could reduce it. These conditional results say little about the value of the original signals.
+
+These studies use selected observations that may be correlated. The charts summarise simulated execution on historical order books.
 
 ## DEX–CEX transfers
 
@@ -12,22 +37,6 @@ A pool price answers a different question from a swap quote. The first describes
 2. **Estimate available depth.** The v3 calculation uses active liquidity to estimate how much quote currency would move the price by a caller-specified fraction. Crossing a tick where active liquidity changes invalidates that approximation. The [route model](arbkit/route.py) takes a size-specific swap quote separately.
 3. **Reprice at arrival.** For a DEX purchase, [settlement](arbkit/transfer.py) walks the CEX bids observed after the transfer. Compare proceeds after costs with the original outlay and inspect the fraction sold. For the reverse direction, deduct withdrawal fees in tokens and supply a later DEX sell quote.
 4. **Compare hedge scenarios.** For the unhedged case, inventory remains exposed in transit. To evaluate a short hedge, walk perpetual bids at departure and asks at arrival. Combine the matched quantity’s hedge result after taker fees with the transfer result. Report any unmatched inventory separately. These helpers omit funding and liquidation during transit.
-
-## Execution evidence
-
-**Signal persistence.** Of 1,531 spread episodes, 26% met the eligibility criteria at every recorded check through 30 seconds and 8.2% through three minutes. Yet across all episodes, the median spread change from the start to the three-minute mark was just −0.15 percentage points. Comparing endpoints alone can miss temporary lapses in eligibility. The sample includes repeated observations of the same markets.
-
-**Paper trading on observed books · 6–15 December 2026.** Across 441 closed paper trades in 20 assets with recorded entry and exit fills, mean midpoint capture was 3.8% of per-leg size. Walking both books cost 1.5 percentage points on the short leg and 1.6 on the long leg, including both entry and exit. Together these consumed roughly four fifths of midpoint capture before fees and funding. That comparison uses the ratio of sample means.
-
-![Mean midpoint capture, simulated execution costs, fees, funding and net result](figures/costs.svg)
-
-**Historical execution replay.** For 136 recorded exit signals, the replay held the original quantities and spread limit fixed. It compared filling both legs in full with reducing them proportionally over up to five minutes. Staging completed 12 additional exits. Another 24 remained partly open and exposed to price changes.
-
-![Full-size exits completed in 54 of 136 cases and staged exits in 66 of 136](figures/completion.svg)
-
-The replay used only recorded depth from the same observation stream, often just the best level after the signal. It deducted simulated consumption and stopped when observations or the original trade window ended. Unobserved depth could improve completion, while stale quotes and competing orders could reduce it. These conditional results say little about the value of the original signals.
-
-Both studies summarize selected, potentially dependent observations. The charts use aggregate historical results. The underlying records and portfolio rules are outside this release.
 
 ## Architecture
 
@@ -84,7 +93,7 @@ assert fill_detail(asks, usd=1300)["unfilled_usd"] == 100
 
 ## Historical inputs
 
-The larger research system also ran a candle backtest over a universe of **775 assets from December 2025 through November 2026**. Available history varied by asset and venue. Some venues only supplied listings still active at collection time, introducing survivorship bias. Candle closes cannot establish executable depth. The two execution studies above used separate order book observations.
+The larger research system also ran a candle backtest over a universe of **775 assets from December 2025 through November 2026**. Available history varied by asset and venue. Some venues only supplied listings still active at collection time, introducing survivorship bias. Candle closes cannot establish executable depth. The CEX–CEX studies above used separate order book observations.
 
 [replay.leg](arbkit/replay.py) takes a NumPy matrix with columns for opening time in seconds, an unused field, close and traded volume. Supply only bars inside the requested window. The grid has `n` intervals of `step` seconds beginning at `start`. A missing or untraded final native candle leaves a missing close. Settlement pairs of time and rate belong to the interval ending at or immediately after the event.
 
