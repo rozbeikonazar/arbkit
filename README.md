@@ -15,6 +15,8 @@ A pool price answers a different question from a swap quote. The first describes
 
 ## Execution evidence
 
+**Signal persistence.** Of 1,531 spread episodes, 26% met the eligibility criteria at every recorded check through 30 seconds and 8.2% through three minutes. Yet across all episodes, the median spread change from the start to the three-minute mark was just −0.15 percentage points. Comparing endpoints alone can miss temporary lapses in eligibility. The sample includes repeated observations of the same markets.
+
 **Paper trading on observed books · 6–15 December 2026.** Across 441 closed paper trades in 20 assets with recorded entry and exit fills, mean midpoint capture was 3.8% of per-leg size. Walking both books cost 1.5 percentage points on the short leg and 1.6 on the long leg, including both entry and exit. Together these consumed roughly four fifths of midpoint capture before fees and funding. That comparison uses the ratio of sample means.
 
 ![Mean midpoint capture, simulated execution costs, fees, funding and net result](figures/costs.svg)
